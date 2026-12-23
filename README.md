@@ -16,7 +16,7 @@ This is the successor to [MIUI Browser Tab KeepAlive][previous-project], which i
 
 Install [Tampermonkey](https://addons.mozilla.org/firefox/addon/tampermonkey/) in your mobile browser, then install [Mobile Browser Tab KeepAlive from Greasy Fork][gf-keepalive]. [View the source][keepalive-file]
 
-KeepAlive works on its own. For the best chance of keeping videos playing and picking up where you left off on YouTube, we recommend **installing both optional helpers and using [Profile 2](#profile-2)**.
+KeepAlive works on its own. For the best chance of keeping videos playing and picking up where you left off on YouTube, I recommend **installing both optional helpers and using [Profile 2](#profile-2)**.
 
 - **YouTube Resume After Reload** saves your place in the tab’s URL. If YouTube reloads with that URL intact, it can restore your playback position. [Install from Greasy Fork][gf-resume] · [GitHub repository][gh-resume]
 - **Mobile Browser Background Video** helps supported sites keep playing audio or video when you switch tabs or apps. [Install from Greasy Fork][gf-background] · [Guide][background-guide] · [Source][background-source]
@@ -247,7 +247,7 @@ If you experiment, change one setting at a time and compare under the same condi
 
 ## Tested Devices
 
-The author tested Mobile Browser Tab KeepAlive 1.0.0 on one phone and reported that it worked well. The detailed observations below describe the earlier MIUI releases.
+I tested Mobile Browser Tab KeepAlive 1.0.0 on one phone, and it worked well for me. The detailed observations below describe the earlier MIUI releases.
 
 | Device | System | Browser | Result |
 | --- | --- | --- | --- |
