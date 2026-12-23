@@ -12,24 +12,22 @@ This is the successor to [MIUI Browser Tab KeepAlive][previous-project], which i
 
 **Filling out a form? Save a draft before switching apps.** Even if the browser stays open, it can discard a single tab. None of these scripts saves or recovers text you enter in a form. The recovery script below restores playback positions on YouTube only.
 
-## Choose the script for your task
-
-| What you want to do | Script | Where to get it |
-| --- | --- | --- |
-| Try to reduce background reloads across the browser | **Mobile Browser Tab KeepAlive** | [Greasy Fork][gf-keepalive] · [Source][keepalive-file] |
-| Return to a saved position after a YouTube tab reloads | **YouTube Resume After Reload** | [Greasy Fork][gf-resume] · [GitHub][gh-resume] |
-| Keep a supported site’s own audio or video playing while you switch apps | **Mobile Browser Background Video** | [Greasy Fork][gf-background] · [Guide][background-guide] · [Source][background-source] |
-
-KeepAlive works on its own with the default settings. Both helpers are optional.
-
 ## Quick Start
 
-1. Install [Tampermonkey](https://addons.mozilla.org/firefox/addon/tampermonkey/) in your mobile browser.
-2. Install [Mobile Browser Tab KeepAlive from Greasy Fork][gf-keepalive]. Reload any open YouTube and Vimeo tabs.
-3. Open YouTube or Vimeo in a tab. Play the video for a moment and pause it.
-4. Tap the circle in the bottom-right corner. A white lock means KeepAlive is on.
+Install [Tampermonkey](https://addons.mozilla.org/firefox/addon/tampermonkey/) in your mobile browser, then install [Mobile Browser Tab KeepAlive from Greasy Fork][gf-keepalive]. [View the source][keepalive-file]
 
-Tap the lock again to switch KeepAlive off.
+KeepAlive works on its own. For the best chance of keeping videos playing and picking up where you left off on YouTube, we recommend **installing both optional helpers and using [Profile 2](#profile-2)**.
+
+- **YouTube Resume After Reload** saves your place in the tab’s URL. If YouTube reloads with that URL intact, it can restore your playback position. [Install from Greasy Fork][gf-resume] · [GitHub repository][gh-resume]
+- **Mobile Browser Background Video** helps supported sites keep playing audio or video when you switch tabs or apps. [Install from Greasy Fork][gf-background] · [Guide][background-guide] · [Source][background-source]
+
+**Start KeepAlive**
+
+1. Open YouTube or Vimeo. Reload any tabs that were already open on either site.
+2. In one tab, **play a video briefly, then pause it**.
+3. For **Profile 2**, hold the circle in the bottom-right corner for about half a second until the lock turns red. This adds a very quiet audio loop that may help keep the browser active.
+
+A short tap on the circle starts **Profile 1** (white lock, no audio loop). Tap either lock to switch KeepAlive off. Results vary by device, and tabs can still reload.
 
 ---
 
@@ -124,7 +122,7 @@ Closing the master tab also stops KeepAlive. No other tab takes over. The dashed
 
 ### Profile 2
 
-Start with Profile 1, the default. Profile 2 runs the same silent video and adds a looping audio track that is too quiet to hear. Try it if tabs still reload, or if they flash black for a moment when you return.
+Profile 2 runs the same silent video as Profile 1 and adds a very quiet audio loop. It may help if tabs still reload with Profile 1 or flash black for a moment when you return.
 
 Hold the circle or the white lock still for about half a second until the lock turns red. To return to Profile 1, tap the red lock to stop, then tap the empty circle.
 
