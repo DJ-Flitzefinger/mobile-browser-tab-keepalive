@@ -1,11 +1,14 @@
 # Mobile Browser Tab KeepAlive
 
-> [!WARNING]
-> **Do not run both KeepAlive scripts at the same time.** If you use [MIUI Browser Tab KeepAlive][previous-project] (including version 3.2.0), disable it in Tampermonkey before installing this script. Then reload all open YouTube and Vimeo tabs.
-
 **Version 1.0.0** · Userscript for mobile browsers · No root required
 
+Does your browser reload tabs when you switch back from another app? Mobile Browser Tab KeepAlive uses a small media stream in one YouTube or Vimeo tab to help the browser stay active in the background. You can start with the default settings.
+
 **KeepAlive is experimental.** Some phones aggressively stop background apps to save battery or free memory. KeepAlive tries to influence how the phone’s firmware treats the browser by playing a tiny hidden video, registering a media session and, optionally, playing a very quiet audio loop. It makes no changes to the firmware. You may see fewer reloads on one phone and no improvement on another.
+
+This is the successor to [MIUI Browser Tab KeepAlive][previous-project], which is now deprecated. The earlier project focused on Xiaomi phones. The new name reflects that the same approach can work on other Android devices too.
+
+> **Upgrading from MIUI Browser Tab KeepAlive?** Disable it in Tampermonkey before installing the new script. Both can run on the same page. [How to switch](#coming-from-miui-browser-tab-keepalive)
 
 **Filling out a form? Save a draft before switching apps.** Even if the browser stays open, it can discard a single tab. None of these scripts saves or recovers text you enter in a form. The recovery script below restores playback positions on YouTube only.
 
@@ -74,11 +77,9 @@ The script runs in supported player tabs. Another tab, such as a form, could ben
 - A mobile browser that can run [Tampermonkey](https://www.tampermonkey.net/).
 - A tab with YouTube or Vimeo, opened directly. KeepAlive shows its button on `youtube.com`, `youtu.be`, `vimeo.com` and their subdomains, including `m.youtube.com`. An embedded player on another site does not show the button.
 
-KeepAlive targets Firefox for Android. The [device reports](#tested-devices) below cover its predecessor. It is not tied to a device brand. Other browsers and platforms that run Tampermonkey may work, but they are untested. That includes Firefox derivatives, Edge, Yandex Browser, Kiwi Browser, Lemur Browser and browsers on iOS.
+KeepAlive targets Firefox for Android. It is not tied to a device brand. Other browsers and platforms that run Tampermonkey may work, but they are untested. That includes Firefox derivatives, Edge, Yandex Browser, Kiwi Browser, Lemur Browser and browsers on iOS.
 
 ## Installation
-
-The Greasy Fork listing is pending. For the device test, use the script in this repository.
 
 1. Install Tampermonkey from your browser’s extension store.
 2. If you have the [previous script][previous-project], disable it in Tampermonkey.
@@ -87,9 +88,7 @@ The Greasy Fork listing is pending. For the device test, use the script in this 
 
 ## Coming from MIUI Browser Tab KeepAlive
 
-This project continues [MIUI Browser Tab KeepAlive][previous-project] under a new name. Version 1.0.0 uses the same KeepAlive profiles as version 3.2.0. Neither profile depends on a Xiaomi-specific feature.
-
-Tampermonkey treats the renamed script as a new one. To switch:
+Version 3.2.0 is the final version under the old name. The [previous repository][previous-project] holds the project history. The new series starts at 1.0.0 with the same two KeepAlive profiles. Tampermonkey treats it as a separate script, so switching requires a manual installation.
 
 1. Save any custom settings and disable MIUI Browser Tab KeepAlive in Tampermonkey.
 2. Install Mobile Browser Tab KeepAlive.
@@ -249,6 +248,8 @@ If you experiment, change one setting at a time and compare under the same condi
 ---
 
 ## Tested Devices
+
+The author tested Mobile Browser Tab KeepAlive 1.0.0 on one phone and reported that it worked well. The detailed observations below describe the earlier MIUI releases.
 
 | Device | System | Browser | Result |
 | --- | --- | --- | --- |
