@@ -16,8 +16,8 @@ This is the successor to [MIUI Browser Tab KeepAlive][previous-project], which i
 
 | What you want to do | Script | Where to get it |
 | --- | --- | --- |
-| Try to reduce background reloads across the browser | **Mobile Browser Tab KeepAlive** | [Userscript][keepalive-file] |
-| Return to a saved position after a YouTube tab reloads | **YouTube Resume After Reload** | [Standalone GitHub repository][gh-resume] |
+| Try to reduce background reloads across the browser | **Mobile Browser Tab KeepAlive** | [Greasy Fork][gf-keepalive] · [Source][keepalive-file] |
+| Return to a saved position after a YouTube tab reloads | **YouTube Resume After Reload** | [Greasy Fork][gf-resume] |
 | Keep a supported site’s own audio or video playing while you switch apps | **Mobile Browser Background Video** | [Greasy Fork][gf-background] · [Guide][background-guide] · [Source][background-source] |
 
 KeepAlive works on its own with the default settings. Both helpers are optional.
@@ -25,7 +25,7 @@ KeepAlive works on its own with the default settings. Both helpers are optional.
 ## Quick Start
 
 1. Install [Tampermonkey](https://addons.mozilla.org/firefox/addon/tampermonkey/) in your mobile browser.
-2. Install [Mobile Browser Tab KeepAlive][keepalive-file]. Reload any open YouTube and Vimeo tabs.
+2. Install [Mobile Browser Tab KeepAlive from Greasy Fork][gf-keepalive]. Reload any open YouTube and Vimeo tabs.
 3. Open YouTube or Vimeo in a tab. Play the video for a moment and pause it.
 4. Tap the circle in the bottom-right corner. A white lock means KeepAlive is on.
 
@@ -69,7 +69,7 @@ The script runs in supported player tabs. Another tab, such as a form, could ben
 
 ## Optional Helper Scripts
 
-- **[YouTube Resume After Reload][gh-resume]** saves the video position in the tab’s URL. If YouTube reloads with that URL intact, the script can seek back to the saved point. You can use it without KeepAlive. It does not restore Vimeo positions, form entries or the state of other websites.
+- **[YouTube Resume After Reload][gf-resume]** saves the video position in the tab’s URL. If YouTube reloads with that URL intact, the script can seek back to the saved point. You can use it without KeepAlive. It does not restore Vimeo positions, form entries or the state of other websites.
 - **[Mobile Browser Background Video][gf-background]** helps supported players continue playback when a page becomes hidden. While a supported page plays audible media, KeepAlive’s Profile 2 pauses its own audio and tries to resume when that playback stops. See the [Background Video guide][background-guide] for supported sites and settings.
 
 ## Requirements
@@ -83,7 +83,7 @@ KeepAlive targets Firefox for Android. It is not tied to a device brand. Other b
 
 1. Install Tampermonkey from your browser’s extension store.
 2. If you have the [previous script][previous-project], disable it in Tampermonkey.
-3. Open [`mobile-browser-tab-keepalive.user.js`][keepalive-file] in Tampermonkey. On GitHub, choose **Raw** to open the installation prompt. Check that the name is **Mobile Browser Tab KeepAlive** and the version is **1.0.0**.
+3. Open [Mobile Browser Tab KeepAlive on Greasy Fork][gf-keepalive] and choose **Install this script**. Check the name and version **1.0.0** in Tampermonkey, then confirm the installation.
 4. Reload open YouTube and Vimeo tabs. Look for the circle in the bottom-right corner.
 
 ## Coming from MIUI Browser Tab KeepAlive
@@ -91,7 +91,7 @@ KeepAlive targets Firefox for Android. It is not tied to a device brand. Other b
 Version 3.2.0 is the final version under the old name. The [previous repository][previous-project] holds the project history. The new series starts at 1.0.0 with the same two KeepAlive profiles. Tampermonkey treats it as a separate script, so switching requires a manual installation.
 
 1. Save any custom settings and disable MIUI Browser Tab KeepAlive in Tampermonkey.
-2. Install Mobile Browser Tab KeepAlive.
+2. Install [Mobile Browser Tab KeepAlive][gf-keepalive].
 3. Reload all open YouTube and Vimeo tabs and switch KeepAlive on in one tab.
 4. Once the new script works, you can remove the disabled copy.
 
@@ -170,7 +170,7 @@ The button describes KeepAlive’s own streams. It does not show whether Android
 | Two circles or overlapping controls | Disable MIUI Browser Tab KeepAlive in Tampermonkey and reload all YouTube and Vimeo tabs. |
 | Moving KeepAlive to another tab seems delayed | Bring both tabs to the foreground in turn and wait a few seconds. |
 | Tabs flash black for a moment when you return | A brief black screen can occur when the browser rebuilds graphics. Check whether the page reloaded and try Profile 2. |
-| Tabs still reload | Try Profile 2. Review the browser’s battery settings and the [device-specific guidance](https://dontkillmyapp.com/). For YouTube playback only, try [YouTube Resume After Reload][gh-resume]. |
+| Tabs still reload | Try Profile 2. Review the browser’s battery settings and the [device-specific guidance](https://dontkillmyapp.com/). For YouTube playback only, try [YouTube Resume After Reload][gf-resume]. |
 
 ## Limitations
 
@@ -290,7 +290,8 @@ This repository contains the source, documentation and tests.
 
 [previous-project]: https://github.com/DJ-Flitzefinger/miui-browser-tab-keepalive
 [keepalive-file]: ./mobile-browser-tab-keepalive.user.js
+[gf-keepalive]: https://greasyfork.org/en/scripts/612627-mobile-browser-tab-keepalive
+[gf-resume]: https://greasyfork.org/en/scripts/612624-youtube-resume-after-reload
 [gf-background]: https://greasyfork.org/en/scripts/563528-mobile-browser-background-video
 [background-guide]: docs/mobile-browser-background-video/README.md
 [background-source]: mobile-browser-background-video/mobile-browser-background-video.user.js
-[gh-resume]: https://github.com/DJ-Flitzefinger/youtube-resume-after-reload
