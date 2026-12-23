@@ -1,8 +1,8 @@
 # Mobile Browser Tab KeepAlive — Architecture
 
-**Version 1.0.0** · Implementation guide for `mobile-browser-tab-keepalive.user.js`
+**Version 1.0.0** · Implementation guide for [`mobile-browser-tab-keepalive.user.js`](../mobile-browser-tab-keepalive.user.js)
 
-The [README](README.md) covers installation, controls and [settings](README.md#settings-for-experimenting). This document follows the code paths that select a master tab, start its streams, keep them running and coordinate with page players.
+The [README](../README.md) covers installation, controls and [settings](../README.md#settings-for-experimenting). This document follows the code paths that select a master tab, start its streams, keep them running and coordinate with page players.
 
 ## 1. System Goal
 
@@ -250,14 +250,14 @@ Each attempt rechecks ownership and page activity, draws a frame and cycles the 
 
 Version 1.0.0 continues [MIUI Browser Tab KeepAlive](https://github.com/DJ-Flitzefinger/miui-browser-tab-keepalive) 3.2.0 under a new `@name` and `@namespace`. Tampermonkey treats them as separate scripts. Each has its own storage, master tab and button ID.
 
-The startup guard checks for a second copy of Mobile Browser Tab KeepAlive using its own button ID. When both scripts are enabled, both can start on the same page in either order. Their controls can overlap. The [migration instructions](README.md#coming-from-miui-browser-tab-keepalive) explain how to switch.
+The startup guard checks for a second copy of Mobile Browser Tab KeepAlive using its own button ID. When both scripts are enabled, both can start on the same page in either order. Their controls can overlap. The [migration instructions](../README.md#coming-from-miui-browser-tab-keepalive) explain how to switch.
 
 ### Companion scripts
 
 KeepAlive can run alongside YouTube Resume After Reload and Mobile Browser Background Video. The three scripts are independent. They share no code and no storage.
 
 - **[YouTube Resume After Reload](https://github.com/DJ-Flitzefinger/youtube-resume-after-reload)** keeps the playback position in the fragment of the tab’s address and seeks the YouTube player back to it after a reload. It leaves KeepAlive’s hidden video alone, because it skips every video that plays a media stream. KeepAlive in turn never changes the address. The script’s status note sits directly to the left of the KeepAlive button and does not cover it. Both scripts were run together in a simulated YouTube page for this guide.
-- **[Mobile Browser Background Video](mobile-browser-background-video/)** reports the page as visible to page scripts, which can help a site’s player continue in the background. It does not touch media elements. A player that keeps running with sound counts as page media. Profile 2 yields its audio to it (section 8) and reclaims the media session when it stops (section 9).
+- **[Mobile Browser Background Video](mobile-browser-background-video/README.md)** reports the page as visible to page scripts, which can help a site’s player continue in the background. It does not touch media elements. A player that keeps running with sound counts as page media. Profile 2 yields its audio to it (section 8) and reclaims the media session when it stops (section 9).
 - **Visibility is not a reliable signal.** Tools of this kind hide the change to a hidden document from the page. The Firefox add-on [Video Background Play Fix](https://addons.mozilla.org/en-US/firefox/addon/video-background-play-fix/) does the same by blocking the Page Visibility API. KeepAlive’s recovery pass for a hidden document then does not run. The watchdog covers recovery, and `pageshow` and window `focus` report the return.
 - **Helper media marker.** Both KeepAlive elements carry `data-mobile-keepalive-dummy`. The hidden video sits in the page like any other `video` element, so a script that scans the page for media can skip elements with this attribute.
 
@@ -292,7 +292,7 @@ KeepAlive can run alongside YouTube Resume After Reload and Mobile Browser Backg
 
 ### Tests
 
-`tests/run.js` runs the userscript inside a simulation from `tests/harness.js`: several tabs with a fake DOM, fake media elements, a virtual clock and shared userscript storage. No browser is involved. Node.js is the only requirement.
+The [test runner](../tests/run.js) loads the userscript in a [simulated browser](../tests/harness.js) with several tabs, a virtual clock and shared storage. Run these commands from the repository root with Node.js.
 
 ```
 node tests/run.js              # all scenarios

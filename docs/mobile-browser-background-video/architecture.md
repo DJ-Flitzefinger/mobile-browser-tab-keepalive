@@ -12,4 +12,4 @@ When enabled, a timeout emits a mouse movement after 1.5 seconds. An interval re
 
 ## Verification
 
-Run `node tests/run.js` to exercise the published source in an isolated JavaScript context. The tests cover the domain list, frames, visibility overrides, fallback and optional timers. Verify actual playback on a device by starting media, switching apps, returning and checking that its position has advanced.
+From the repository root, run `node mobile-browser-background-video/tests/run.js` to exercise the [userscript](../../mobile-browser-background-video/mobile-browser-background-video.user.js) in an isolated JavaScript context. The tests cover the domain list, frames, visibility overrides, fallback and optional timers. Verify actual playback on a device by starting media, switching apps, returning and checking that its position has advanced.

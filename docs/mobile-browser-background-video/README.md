@@ -16,7 +16,7 @@ The script cannot keep a browser process alive or make a site support background
 
 | Script | What it does | Install |
 | --- | --- | --- |
-| Mobile Browser Tab KeepAlive | Experiments with media activity to reduce browser reloads. | [KeepAlive guide](../README.md) |
+| Mobile Browser Tab KeepAlive | Experiments with media activity to reduce browser reloads. | [KeepAlive guide](../../README.md) |
 | YouTube Resume After Reload | Restores playback position after a YouTube tab reloads. | [GitHub](https://github.com/DJ-Flitzefinger/youtube-resume-after-reload) |
 | **Mobile Browser Background Video** (this project) | Lets supported pages continue playing their own media in the background. | [Greasy Fork](https://greasyfork.org/en/scripts/563528-mobile-browser-background-video) |
 
@@ -24,10 +24,10 @@ All three scripts work independently. Other tools that override the same page vi
 
 ## Sites and settings
 
-The script includes YouTube, Vimeo, Twitch, Spotify, Netflix and other sites. See the [full list](mobile-browser-background-video.user.js) under `HOST_SUFFIXES`. A domain must match both the header's `@match` rules and the runtime list. Embedded players use the domain of the frame.
+The script includes YouTube, Vimeo, Twitch, Spotify, Netflix and other sites. See the [full list](../../mobile-browser-background-video/mobile-browser-background-video.user.js) under `HOST_SUFFIXES`. A domain must match both the header's `@match` rules and the runtime list. Embedded players use the domain of the frame.
 
 The defaults in `CFG` allow embedded players and override the standard and WebKit visibility properties. The script leaves visibility events alone. Optional synthetic pointer activity is off by default because it can trigger hover effects and tooltips. If enabled, it repeats every 60 seconds by default, with a minimum interval of 5 seconds.
 
 ## Development
 
-Read [the architecture guide](architecture.md) and [changelog](CHANGELOG.md). From this directory run `node tests/run.js` for simulated browser tests. The script is licensed under [GPL-3.0-or-later](../LICENSE).
+Read [the architecture guide](architecture.md) and [changelog](CHANGELOG.md). From the repository root, run `node mobile-browser-background-video/tests/run.js` for simulated browser tests. The script is licensed under [GPL-3.0-or-later](../../LICENSE).

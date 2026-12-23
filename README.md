@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | Try to reduce background reloads across the browser | **Mobile Browser Tab KeepAlive** | [Userscript][keepalive-file] |
 | Return to a saved position after a YouTube tab reloads | **YouTube Resume After Reload** | [Standalone GitHub repository][gh-resume] |
-| Keep a supported site’s own audio or video playing while you switch apps | **Mobile Browser Background Video** | [Greasy Fork][gf-background] · [Source and guide][background-source] |
+| Keep a supported site’s own audio or video playing while you switch apps | **Mobile Browser Background Video** | [Greasy Fork][gf-background] · [Guide][background-guide] · [Source][background-source] |
 
 KeepAlive works on its own with the default settings. Both helpers are optional.
 
@@ -67,7 +67,7 @@ The script runs in supported player tabs. Another tab, such as a form, could ben
 ## Optional Helper Scripts
 
 - **[YouTube Resume After Reload][gh-resume]** saves the video position in the tab’s URL. If YouTube reloads with that URL intact, the script can seek back to the saved point. You can use it without KeepAlive. It does not restore Vimeo positions, form entries or the state of other websites.
-- **[Mobile Browser Background Video][gf-background]** helps supported players continue playback when a page becomes hidden. While a supported page plays audible media, KeepAlive’s Profile 2 pauses its own audio and tries to resume when that playback stops. The [helper’s source and documentation][background-source] are in this repository.
+- **[Mobile Browser Background Video][gf-background]** helps supported players continue playback when a page becomes hidden. While a supported page plays audible media, KeepAlive’s Profile 2 pauses its own audio and tries to resume when that playback stops. See the [Background Video guide][background-guide] for supported sites and settings.
 
 ## Requirements
 
@@ -255,7 +255,7 @@ If you experiment, change one setting at a time and compare under the same condi
 | Xiaomi Mi 11 Ultra | HyperOS | Firefox for Android | Reported for the predecessor: KeepAlive worked. Other apps taking audio focus can still lead to reloads. |
 | Xiaomi phone | HyperOS | Firefox for Android with Tampermonkey 5.5.1 and the add-on Video Background Play Fix | With MIUI version 3.2.0, Profile 1 kept paused YouTube tabs at their positions for hours while Android showed the KeepAlive media card and no other app played audio. |
 
-On the second device, Firefox released the graphics context of a test canvas about 30 seconds after it went to the background with Profile 1, in each of three runs. The tab itself was kept. With Profile 2 this was reported not to happen. The [architecture guide](architecture.md#12-observations-on-the-test-device) has more detail.
+On the second device, Firefox released the graphics context of a test canvas about 30 seconds after it went to the background with Profile 1, in each of three runs. The tab itself was kept. With Profile 2 this was reported not to happen. The [architecture guide](docs/architecture.md#12-observations-on-the-test-device) has more detail.
 
 Reports from other devices and browsers are welcome.
 
@@ -272,15 +272,16 @@ This repository contains the source, documentation and tests.
 
 | Path | Contents |
 | --- | --- |
-| `mobile-browser-tab-keepalive.user.js` | The userscript. |
-| `architecture.md` | How the script works inside. |
-| `CHANGELOG.md` | Changes by version. |
+| [`mobile-browser-tab-keepalive.user.js`][keepalive-file] | The userscript. |
+| [`docs/architecture.md`](docs/architecture.md) | How the script works inside. |
+| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | Changes by version. |
 | `tests/` | KeepAlive simulations. Run `node tests/run.js`. |
-| [`mobile-browser-background-video/`][background-source] | Separate userscript, documentation and tests. Run `node mobile-browser-background-video/tests/run.js`. |
+| [`docs/mobile-browser-background-video/`][background-guide] | Background Video guide, architecture and changelog. |
+| [`mobile-browser-background-video/`](mobile-browser-background-video/) | Separate userscript and tests. Run `node mobile-browser-background-video/tests/run.js`. |
 
 ## License
 
-GNU General Public License v3 or later (`GPL-3.0-or-later`).
+[GNU General Public License v3 or later](LICENSE) (`GPL-3.0-or-later`).
 
 ## Support
 
@@ -289,5 +290,6 @@ GNU General Public License v3 or later (`GPL-3.0-or-later`).
 [previous-project]: https://github.com/DJ-Flitzefinger/miui-browser-tab-keepalive
 [keepalive-file]: ./mobile-browser-tab-keepalive.user.js
 [gf-background]: https://greasyfork.org/en/scripts/563528-mobile-browser-background-video
-[background-source]: ./mobile-browser-background-video/
+[background-guide]: docs/mobile-browser-background-video/README.md
+[background-source]: mobile-browser-background-video/mobile-browser-background-video.user.js
 [gh-resume]: https://github.com/DJ-Flitzefinger/youtube-resume-after-reload
