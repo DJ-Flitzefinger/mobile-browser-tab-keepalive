@@ -17,7 +17,7 @@ The script cannot keep a browser process alive or make a site support background
 | Script | What it does | Install |
 | --- | --- | --- |
 | Mobile Browser Tab KeepAlive | Experiments with media activity to reduce browser reloads. | [Greasy Fork](https://greasyfork.org/en/scripts/612627-mobile-browser-tab-keepalive) · [Guide](../../README.md) |
-| YouTube Resume After Reload | Restores playback position after a YouTube tab reloads. | [Greasy Fork](https://greasyfork.org/en/scripts/612624-youtube-resume-after-reload) |
+| YouTube Resume After Reload | Restores playback position after a YouTube tab reloads. | [Greasy Fork](https://greasyfork.org/en/scripts/612624-youtube-resume-after-reload) · [GitHub](https://github.com/DJ-Flitzefinger/youtube-resume-after-reload) |
 | **Mobile Browser Background Video** (this project) | Lets supported pages continue playing their own media in the background. | [Greasy Fork](https://greasyfork.org/en/scripts/563528-mobile-browser-background-video) |
 
 All three scripts work independently. Other tools that override the same page visibility properties can affect what a site or another script sees.

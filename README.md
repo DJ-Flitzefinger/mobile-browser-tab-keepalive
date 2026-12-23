@@ -17,7 +17,7 @@ This is the successor to [MIUI Browser Tab KeepAlive][previous-project], which i
 | What you want to do | Script | Where to get it |
 | --- | --- | --- |
 | Try to reduce background reloads across the browser | **Mobile Browser Tab KeepAlive** | [Greasy Fork][gf-keepalive] · [Source][keepalive-file] |
-| Return to a saved position after a YouTube tab reloads | **YouTube Resume After Reload** | [Greasy Fork][gf-resume] |
+| Return to a saved position after a YouTube tab reloads | **YouTube Resume After Reload** | [Greasy Fork][gf-resume] · [GitHub][gh-resume] |
 | Keep a supported site’s own audio or video playing while you switch apps | **Mobile Browser Background Video** | [Greasy Fork][gf-background] · [Guide][background-guide] · [Source][background-source] |
 
 KeepAlive works on its own with the default settings. Both helpers are optional.
@@ -292,6 +292,7 @@ This repository contains the source, documentation and tests.
 [keepalive-file]: ./mobile-browser-tab-keepalive.user.js
 [gf-keepalive]: https://greasyfork.org/en/scripts/612627-mobile-browser-tab-keepalive
 [gf-resume]: https://greasyfork.org/en/scripts/612624-youtube-resume-after-reload
+[gh-resume]: https://github.com/DJ-Flitzefinger/youtube-resume-after-reload
 [gf-background]: https://greasyfork.org/en/scripts/563528-mobile-browser-background-video
 [background-guide]: docs/mobile-browser-background-video/README.md
 [background-source]: mobile-browser-background-video/mobile-browser-background-video.user.js
